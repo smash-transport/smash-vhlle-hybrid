@@ -19,8 +19,8 @@ function Unit_Test__codebase-formatting-Bash()
     local -r max_length=120
     local list_of_source_files files_with_too_long_lines files_with_wrong_formatting file
     list_of_source_files=(
-        "${HYBRIDT_repository_top_level_path}"/Hybrid-handler
-        "${HYBRIDT_repository_top_level_path}"/**/*.bash
+        "${HYBRIDT_repository_top_level_path}"/{Hybrid-handler,initialize.bash}
+        "${HYBRIDT_repository_top_level_path}"/{bash,tests}/**/*.bash
     )
     files_with_too_long_lines=()
     for file in "${list_of_source_files[@]}"; do
@@ -32,8 +32,9 @@ function Unit_Test__codebase-formatting-Bash()
     if [[ ${formatter_found} = 'TRUE' ]]; then
         # Quoting shfmt manual:
         # "If a given path is a directory, all shell scripts found under that directory will be used."
+        # NOTE: Only the codebase files are checked, not e.g. the third-party software in 'codebases'.
         files_with_wrong_formatting=(
-            $(shfmt -l -ln bash -i 4 -bn -ci -sr -fn "${HYBRIDT_repository_top_level_path}")
+            $(shfmt -l -ln bash -i 4 -bn -ci -sr -fn "${list_of_source_files[@]}")
         )
     fi
     # Now some nice report to user

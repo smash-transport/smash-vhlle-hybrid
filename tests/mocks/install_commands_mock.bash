@@ -27,7 +27,10 @@ case "${command_name}" in
         args=("$@")
         if [[ "${args[0]}" = 'clone' ]]; then
             mkdir -p "${args[2]}/.git"
-            [[ "${args[2]}" = 'smash' ]] && mkdir -p smash/cmake
+            case "$(basename "${args[2]}")" in
+                smash) mkdir -p "${args[2]}/cmake" ;;
+                vhlle_params) mkdir -p "${args[2]}/eos" && touch "${args[2]}/eos/cmfe.zip" ;;
+            esac
         fi
         ;;
     curl)
@@ -52,11 +55,19 @@ case "${command_name}" in
     make)
         case "$(basename "$(pwd -P)")" in
             pythia8316) mkdir -p lib && touch lib/libpythia8.a ;;
-            build) [[ "$(basename "$(dirname "$(pwd -P)")")" = 'smash-hadron-sampler' ]] && touch sampler ;;
+            build)
+                case "$(basename "$(dirname "$(pwd -P)")")" in
+                    smash-hadron-sampler) touch sampler && chmod +x sampler ;;
+                    smash) touch smash && chmod +x smash ;;
+                esac
+                ;;
         esac
         if [[ "$1" = '-C' ]]; then
-            touch "$2/hlle_visc"
+            touch "$2/hlle_visc" && chmod +x "$2/hlle_visc"
         fi
+        ;;
+    unzip)
+        touch cmfe.dat
         ;;
     cmake) ;;
 esac

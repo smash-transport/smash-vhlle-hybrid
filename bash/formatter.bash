@@ -20,7 +20,9 @@ function Format_Codebase()
             'to format the ' --emph 'Bash' ' files of the codebase.\n'
         bash_formatter_found='FALSE'
     else
-        shfmt -w -ln bash -i 4 -bn -ci -sr -fn "${HYBRID_top_level_path}" &> /dev/null \
+        # NOTE: Only the codebase files are formatted, not e.g. the third-party software in 'codebases'.
+        shfmt -w -ln bash -i 4 -bn -ci -sr -fn \
+            "${HYBRID_top_level_path}"/{Hybrid-handler,initialize.bash,bash,tests} &> /dev/null \
             || Print_Internal_And_Exit 'Bash formatter ' --emph 'shfmt' ' unexpectedly failed.'
     fi
     if ! type autopep8 &> /dev/null; then

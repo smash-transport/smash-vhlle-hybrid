@@ -46,6 +46,7 @@ Given a version number `X.Y.Z`,
 
 !!! work-in-progress "Unreleased"
     :new: An installation script that downloads and compiles all necessary code for the smash-vhlle-hybrid is now available. 
+    :warning: The parametrization for the shear and bulk viscosity from N. Goetz's Bayesian analysis turned out to be inconsistent. Hence, they where removed from vhlle and replaced by the parametrization from arxiv:2408.00537. The smearing parameters for the initial state have no counterpart there, so we fall back to the previous values of Rg=1.4fm and Rgz=1.4fm. 
     :sos: &nbsp; The spin configuration key `sample_spin` for SMASH sampler `3.3` was omitted in the allowed keys for the sampler, i.e. Hybrid-handler `2.2` is not working with this specific sampler config key and hence not with sampler version `3.3` when using the base config. This configuration key was renamed in SMASH sampler `3.4` to `compute_spin_vector` (breaking change) and only this new key name was mistakenly introduced as an allowed sampler configuration key in Hybrid-handler `2.2`. Now, the handler is compatible with both versions of the sampler, permitting the corresponding key for each version.
 
 
