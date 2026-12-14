@@ -60,8 +60,8 @@ function Functional_Test__install-script()
         Print_Error 'Wrong content of ' --emph 'framework.env' '.'
         ((failures++))
     fi
-    if [[ $(find . -mindepth 1 -maxdepth 1 | sort | tr '\n' ' ') \
-        != './brew_prefix ./elsewhere ./first_run.log ./mock_bin ./work ' ]]; then
+    local -r expected_content='./brew_prefix ./elsewhere ./first_run.log ./mock_bin ./work '
+    if [[ $(find . -mindepth 1 -maxdepth 1 | sort | tr '\n' ' ') != "${expected_content}" ]]; then
         Print_Error 'The installation script created files outside of its own folder.'
         ((failures++))
     fi
@@ -71,8 +71,10 @@ function Functional_Test__install-script()
     __static__Expect_Log_Line "make -C vhlle -j4 CXX=${sandbox}/brew_prefix/bin/g++-15" "${log}" || ((failures++))
     __static__Expect_Log_Line "${sandbox}/work/smash/build | cmake .." "${log}" || ((failures++))
     __static__Expect_Log_Line "-DCMAKE_INSTALL_PREFIX=${sandbox}/work/smash-install" "${log}" || ((failures++))
-    __static__Expect_Log_Line "-DPythia_CONFIG_EXECUTABLE=${sandbox}/work/pythia8316/bin/pythia8-config" "${log}" || ((failures++))
-    __static__Expect_Log_Line "${sandbox}/work/smash-hadron-sampler/build | cmake .. -DCMAKE_PREFIX_PATH=${sandbox}/work/smash-install/" \
+    __static__Expect_Log_Line \
+        "-DPythia_CONFIG_EXECUTABLE=${sandbox}/work/pythia8316/bin/pythia8-config" "${log}" || ((failures++))
+    __static__Expect_Log_Line \
+        "${sandbox}/work/smash-hadron-sampler/build | cmake .. -DCMAKE_PREFIX_PATH=${sandbox}/work/smash-install/" \
         "${log}" || ((failures++))
     # EoS links point to the vhlle_params folder inside the installation
     if [[ "$(readlink work/eos)" != 'vhlle_params/eos' || "$(readlink work/tables)" != 'vhlle_params/tables' ]]; then

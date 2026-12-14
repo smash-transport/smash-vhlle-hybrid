@@ -6,8 +6,6 @@ hide:
 
 # Hybrid-handler
 
-![Image title](images/logo.png){ width="25%", align=right }
-
 Event-by-event hybrid model for the description of relativistic heavy-ion collisions in the low and high baryon-density regime.
 This model constitutes a chain of different submodules to appropriately describe each phase of the collision with its corresponding degrees of freedom.
 It consists of the following stages and supported software modules are listed within each stage:

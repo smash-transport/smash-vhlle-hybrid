@@ -23,7 +23,8 @@ echo "FRAMEWORK_ROOT=${BASEDIR}" > "${BASEDIR}/framework.env"
 echo "Wrote framework.env with FRAMEWORK_ROOT=${BASEDIR}"
 
 # Clone a repository (if missing) and check out a ref (fetching tags in case the clone is old).
-clone_and_checkout() {
+clone_and_checkout()
+{
     local url=$1 dir=$2 ref=${3:-}
     if [[ ! -d "${dir}/.git" ]]; then
         git clone "${url}" "${dir}"
@@ -47,7 +48,7 @@ if [[ "$(uname)" == "Darwin" ]]; then
     BREW_PREFIX="$(brew --prefix)"
     GXX=""
     for candidate in "${BREW_PREFIX}"/bin/g++-[0-9]*; do
-        [[ -x "${candidate}" ]] && GXX="${candidate}"   # glob is sorted, so last = newest
+        [[ -x "${candidate}" ]] && GXX="${candidate}" # glob is sorted, so last = newest
     done
     if [[ -z "${GXX}" ]]; then
         echo "Homebrew GCC not found. Install it with: brew install gcc" >&2
@@ -76,7 +77,7 @@ ln -sfn vhlle_params/eos eos
 ln -sfn vhlle_params/tables tables
 
 # ---------------------------------------------------------------- Pythia
-if [[ ! -f "pythia${PYTHIA_VERSION}/lib/libpythia8.a" && ! -f "pythia${PYTHIA_VERSION}/lib/libpythia8.dylib" \
+if [[ ! -f "pythia${PYTHIA_VERSION}/lib/libpythia8.a" && ! -f "pythia${PYTHIA_VERSION}/lib/libpythia8.dylib"
     && ! -f "pythia${PYTHIA_VERSION}/lib/libpythia8.so" ]]; then
     if [[ ! -d "pythia${PYTHIA_VERSION}" ]]; then
         curl -fL -o "pythia${PYTHIA_VERSION}.tgz" "https://pythia.org/releases/pythia83/pythia${PYTHIA_VERSION}.tgz"
