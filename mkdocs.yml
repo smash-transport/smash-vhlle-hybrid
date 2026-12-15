@@ -93,7 +93,6 @@ markdown_extensions:
 
 theme:
   name: material
-  favicon: images/favicon.png
   features:
     - content.code.copy
     - content.code.annotate
