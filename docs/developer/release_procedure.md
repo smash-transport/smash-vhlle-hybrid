@@ -39,7 +39,7 @@ Closing the branch means to merge it into `main`, which will be tagged and conta
       - adding the new section title;
       - changing the type of box;
       - adding release date and link to changes from previous version.
-- [x] Bump version number global variable in main script to a **stable state**.
+- [x] Bump version number global variable in main script to a **stable state** and if necessary update the smash versions in the initialize.bash script.
 - [x] Update `CITATION.cff` file w.r.t version number (everywhere), release date and possibly authors information
 - [x] Close the `release` branch in the following sense:
       - merge it into the `main` branch;

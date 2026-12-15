@@ -1,8 +1,7 @@
 
 icModel              6
-Rg                   0.6535
-Rgz                  1.6577
-smearing_mode        fixed
+Rg                   1.4
+Rgz                  1.0
 
 nx                   161
 ny                   161
@@ -26,19 +25,7 @@ eosTypeHadron        1
 freezeoutExtend      0
 vorticity            0
 
-e_crit               0.3339
+e_crit               0.35
 
-etaSparam            3
-ah                   -10.5116
-al                   -10.9149
-T0                   0.1480
-etaSMin              0.2214
-etaSShiftMuB         0.1379
-etaSScaleMuB         2.8399
-
+etaSparam            4
 zetaSparam           4
-zetaS                0.0816
-zetaSScaleBeta       0.103
-zetaSPeakEpsilon     24.039
-zetaSSigmaMinus      0.0725
-zetaSSigmaPlus       0.0378

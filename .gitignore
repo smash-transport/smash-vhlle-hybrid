@@ -7,3 +7,8 @@ site/
 # OS specific auxiliary files
 .vscode
 .DS_Store
+
+# Third-party codebases installed by initialize.bash and files of its test run
+codebases/
+hybrid.yaml
+data/

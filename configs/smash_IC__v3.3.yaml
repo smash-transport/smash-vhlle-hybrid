@@ -28,4 +28,4 @@ Modi:
 
         Initial_Conditions:
             Type: "Constant_Tau"
-            Proper_Time_Scaling: 1.4741
+            Proper_Time_Scaling: 1.0
