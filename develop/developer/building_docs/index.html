@@ -1260,6 +1260,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fixing-older-documentation-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixing older documentation versions
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1571,6 +1582,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fixing-older-documentation-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixing older documentation versions
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1671,6 +1693,16 @@ For this purpose, developers should run
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mike deploy --push develop
 </span></code></pre></div>
 reasonably often, since this documentation is thought to reflect the state of the <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.5 2.5 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25m-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0m8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5M4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5"/></svg></span> <code>develop</code> branch.</p>
+<h4 id="fixing-older-documentation-versions">Fixing older documentation versions<a class="headerlink" href="#fixing-older-documentation-versions" title="Link to this section">&para;</a></h4>
+<p>A few documentation fixes were made to earlier versions of the Hybrid-handler in the past.
+Since some of these fixes were crucial, such as the removal of the malicious polyfill include, branches are kept with all the commits which where used to deploy these documentation versions (on top of each tag).
+If this is not done, outdated or even potentially malicious parts of the documentation could be introduced again.</p>
+<div class="admonition info">
+<p class="admonition-title">Maintain <code>fix-doc-X.X</code> branches with all documentation fixes for each release!</p>
+<p>When releasing a documentation fix for an older version <code>X.X</code>, update the <code>fix-doc-X.X</code> branch with the relevant commits using the <code>git-cherry-pick</code> command.
+If the corresponding branch does not yet exist, create it from the corresponding tag before updating.
+Then, deploy the documentation patch as described above.</p>
+</div>
 
 
 
